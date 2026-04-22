@@ -15,7 +15,7 @@ class Position:
     y: float
 
     def hash(self):
-        return hash((self.x, self.y))
+        pass
 
 
 @dataclass

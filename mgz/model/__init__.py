@@ -396,31 +396,4 @@ def serialize(obj):
     Returns a nested datastructure with no circular references,
     appropriate for dumping to JSON, YAML, etc.
     """
-    seen = set()
-
-    def impl(obj):
-        """Recursive serialization implementation."""
-        if dataclasses.is_dataclass(obj) and isinstance(obj, collections.abc.Hashable):
-            if obj in seen:
-                return hash(obj)
-            seen.add(obj)
-        if type(obj) is list:
-            return [v for v in [impl(o) for o in obj] if v is not None]
-        elif type(obj) is dict:
-            return {k:v for k, v in {f:impl(d) for f, d in obj.items()}.items() if v is not None}
-        elif dataclasses.is_dataclass(obj):
-            return {k:v for k, v in {f.name:impl(getattr(obj, f.name)) for f in dataclasses.fields(obj)}.items() if v is not None}
-        elif isinstance(obj, (codecs.CodecInfo, Enum)):
-            return obj.name
-        elif isinstance(obj, timedelta):
-            return str(obj)
-        elif isinstance(obj, datetime):
-            return str(obj)
-        elif isinstance(obj, bytes):
-            return None
-        elif isinstance(obj, _hashlib.HASH):
-            return obj.hexdigest()
-        else:
-            return obj
-
-    return impl(obj)
+    pass

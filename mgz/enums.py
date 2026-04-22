@@ -82,12 +82,7 @@ def ObjectEnum(ctx):
 
 def BuildingEnum(ctx):
     """Buildings Enumeration (in Action context)."""
-    return Enum(
-        ctx,
-        dock=45,
-        tc=621,
-        default=Pass
-    )
+    pass
 
 def GameTypeEnum(ctx):
     """Game Type Enumeration."""
